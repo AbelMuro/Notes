@@ -855,7 +855,9 @@ function App() {
 
 //======================================================== DECLARATIVE ANIMATION: Grid/Flex Animation ================================================================================================
 /* 
-            You can also create animation for grids and flex boxes with the 'layout' prop
+            You can also create animation for grids and flex boxes with the 'layout' prop.
+
+            KEEP IN MIND, that the container must have a static height.
 */
 
 //-------------------------- Layout Prop

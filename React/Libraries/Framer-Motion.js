@@ -39,7 +39,7 @@
                   6) Imperative Animation: Scrolling Hooks
                         6.1) useScroll() hook
 
-                  7) Declarative Animation: Grid/Flex Animation
+                  7) Declarative Animation: Grid/Flex/List Animation
                         7.1) layout prop
                         7.2) layoutScroll prop
                         7.3) LayoutGroup component
@@ -64,6 +64,21 @@
             }  
                         
 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -324,6 +339,16 @@ function App() {
 
 
 
+
+
+
+
+
+
+
+
+
+
 //======================================================== IMPERATIVE ANIMATIONS: Animation Hooks ================================================================================================
 
 //-------------------------- useAnimate() 
@@ -436,6 +461,17 @@ function App() {
 
     )
 }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -595,6 +631,15 @@ function App() {
 
 
 
+
+
+
+
+
+
+
+
+
 //======================================================== IMPERATIVE ANIMATIONS: Draggable Hooks ================================================================================================
 
 
@@ -629,6 +674,14 @@ function DragControls () {
       />
   )
 }
+
+
+
+
+
+
+
+
 
 
 
@@ -853,7 +906,7 @@ function App() {
 
 
 
-//======================================================== DECLARATIVE ANIMATION: Grid/Flex Animation ================================================================================================
+//======================================================== DECLARATIVE ANIMATION: Grid/Flex/List Animation ================================================================================================
 /* 
             You can also create animation for grids and flex boxes with the 'layout' prop.
 
@@ -986,11 +1039,33 @@ function App() {
     
 
 
+//-------------------------- List Animaton
+/* 
+        In order to create an animation with react lists, you will need to use the transition prop.
+        Everytime the order of the list changes, the items will create a short swapping animation.
+*/
 
 
-
-
-
+function App() { 
+     const [list, setList] = useState([]);
+            
+     return (
+            <LayoutGroup>
+                 {list.map((item, i) => {
+                            return (
+                                 <motion.div 
+                                  layout 
+                                  key={item.id} 
+                                  transition={{
+                                        layout: {duration: 0.2}                      
+                                  }}>
+                                 </motion.div>
+                            )
+                        })
+                  }
+            </LayoutGroup>           
+     )
+}
 
 
 
